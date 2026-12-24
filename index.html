@@ -7,13 +7,13 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>Juan & Yerianny - Invitación de Boda</title>
-    <meta name="description" content="Te invitamos a celebrar nuestra boda el 31 de diciembre de 2026.">
+    <meta name="description" content="Te invitamos a celebrar nuestra boda el 31 de diciembre de 2027.">
 
     <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://invitavale.com/Boda-Marfil-3/">
     <meta property="og:title" content="Juan & Yerianny · ¡Nos casamos!">
-    <meta property="og:description" content="31 de diciembre de 2026 · Te invitamos a celebrar nuestra boda 💍">
+    <meta property="og:description" content="31 de diciembre de 2027 · Te invitamos a celebrar nuestra boda 💍">
     <meta property="og:image" content="https://invitavale.com/Boda-Marfil-3/og-portada.jpg?v=1">
     <meta property="og:image:secure_url" content="https://invitavale.com/Boda-Marfil-3/og-portada.jpg?v=1">
     <meta property="og:image:type" content="image/jpeg">
@@ -26,14 +26,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="image" href="foto0.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="ccs-2.css?v=20261026-01">
+    <link rel="stylesheet" href="ccs-2.css?v=20261224">
     <link rel="stylesheet" href="regalo-modal.css?v=2">
 </head>
-<body>
+<body data-iv-fecha="2027-12-31T10:00:00-04:00">
     <!-- Modal de Bienvenida -->
     <div id="welcomeModal" class="modal-overlay">
         <div class="modal-content welcome-hero">
-            <div class="welcome-date">31 · 12 · 2026</div>
+            <div class="welcome-date">31 · 12 · 2027</div>
             <h1 class="welcome-heading">Bienvenidos a la invitación de<br class="welcome-break" />
                 <span class="names">Juan</span> <span class="ampersand">&</span> <span class="names">Yerianny</span>
             </h1>
@@ -64,7 +64,7 @@
             <div class="hero-text">
                 <p class="hero-kicker">Nos casamos</p>
                 <h1 class="hero-names">Juan <span class="hero-amp">&</span> Yerianny</h1>
-                <p class="hero-date">31 de diciembre de 2026</p>
+                <p class="hero-date">31 de diciembre de 2027</p>
             </div>
             <div class="hero-scroll" aria-hidden="true"><span></span></div>
         </header>
@@ -100,14 +100,19 @@
                 </div>
             </section>
 
-            <!-- Saludo para invitados (visible solo si la URL trae ?invitados= o ?familia=) -->
-            <section id="guestSection" class="layer guest-section" style="display:none;">
+            <!-- Invitado: solo sale con el enlace personal (?i=CODIGO) del panel de Invitavale -->
+            <section class="layer guest-section" data-iv-solo="personal" hidden>
                 <div class="layer-inner">
-                    <div id="guestBadge" class="guest-badge">0</div>
-                    <h2 class="section-title guest-title">Invitados</h2>
-                    <p id="guestSubtitle" class="guest-subtitle" style="display:none;"></p>
-                    <div id="guestGreeting" class="guest-greeting"></div>
-                    <p class="guest-closing">Tu presencia es lo más importante. ¡No faltes!</p>
+                    <div class="pase">
+                        <div class="pase-fila">
+                            <p class="pase-num" id="paseNum"></p>
+                            <div class="pase-datos">
+                                <p class="pase-previo" id="paseTag">lugares reservados para</p>
+                                <h2 class="pase-nombre" data-iv="nombre"></h2>
+                            </div>
+                        </div>
+                        <p class="pase-cierre">Tu presencia es lo más importante. ¡No faltes!</p>
+                    </div>
                 </div>
             </section>
 
@@ -119,7 +124,7 @@
                         <h3 class="event-title">Ceremonia</h3>
                         <div class="event-details">
                             <h4>Día</h4>
-                            <p>Jueves 31 de diciembre, 10:00 a. m.</p>
+                            <p>Viernes 31 de diciembre, 10:00 a. m.</p>
                         </div>
                         <div class="event-details">
                             <h4>Lugar</h4>
@@ -134,7 +139,7 @@
                         <h3 class="event-title">Recepción</h3>
                         <div class="event-details">
                             <h4>Día</h4>
-                            <p>Jueves 31 de diciembre, 12:00 p. m.</p>
+                            <p>Viernes 31 de diciembre, 12:00 p. m.</p>
                         </div>
                         <div class="event-details">
                             <h4>Lugar</h4>
@@ -223,7 +228,7 @@
                 </div>
             </section>
 
-            <!-- Confirmación (Google Form) -->
+            <!-- Confirmación -->
             <section class="layer rsvp-section">
                 <div class="layer-inner rsvp-container">
                     <h2 class="section-title">Confirma tu asistencia</h2>
@@ -261,8 +266,9 @@
                         <circle cx="88" cy="90" r="15" fill="url(#gfOro)" stroke="#fffdf8" stroke-width="3"/>
                         <path d="M81.5 90.5l4.6 4.6 8.4-9.2" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                    <p class="rsvp-text">Completa el formulario para confirmarnos tu presencia.</p>
-                    <button class="btn-wedding" onclick="confirmAttendance()">Confirmar asistencia</button>
+                    <p class="rsvp-text">Cuéntanos si nos acompañarás ese día.</p>
+                    <!-- Confirmación del panel de Invitavale: se dibuja sola -->
+            <div id="iv-confirmar" data-placeholder="Déjanos un mensaje (opcional)"></div>
                 </div>
             </section>
 
@@ -270,7 +276,7 @@
             <footer class="layer footer">
                 <div class="layer-inner footer-content">
                     <h3>Juan & Yerianny</h3>
-                    <p class="footer-date">31 de diciembre de 2026</p>
+                    <p class="footer-date">31 de diciembre de 2027</p>
                 </div>
             </footer>
         </div>
@@ -281,7 +287,8 @@
         <div id="toastContent"></div>
     </div>
 
-    <script src="java2.js?v=20261026-01"></script>
+    <script src="java2.js?v=20261224"></script>
     <script src="regalo-modal.js?v=2"></script>
+    <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>

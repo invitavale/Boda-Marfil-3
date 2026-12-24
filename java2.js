@@ -12,67 +12,11 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeCarousel();
     initializeModal();
     initializeParallax();
-    initializeGuestGreeting();
-    initializeLayers(); // después del saludo: depende de si la sección de invitados se muestra
+    initializeLayers();
     loadYouTubeAPI(); // Se precarga desde el inicio (no en el click) para que
                        // playVideo() pueda ejecutarse de forma síncrona dentro
                        // del gesto del usuario. Esto es lo que exige iOS Safari.
 });
-
-// Sección de saludo personalizado por invitado/familia, leída desde la URL.
-// Formatos soportados:
-//   ?invitados=Juan Arias,Yerianny Arias,Valery Arias
-//   ?familia=Arias
-// Muestra un badge con el total, título "Invitados", el número de
-// acompañantes (si aplica) y cada nombre como fila con colores intercalados
-// de la paleta dorada del sitio, ciclando si hay más de 4 nombres.
-function initializeGuestGreeting() {
-    const params = new URLSearchParams(window.location.search);
-    const invitadosParam = params.get('invitados');
-    const familiaParam = params.get('familia');
-
-    const section = document.getElementById('guestSection');
-    const badge = document.getElementById('guestBadge');
-    const subtitle = document.getElementById('guestSubtitle');
-    const greeting = document.getElementById('guestGreeting');
-    if (!section || !badge || !subtitle || !greeting) return;
-
-    let names = [];
-
-    if (invitadosParam) {
-        names = invitadosParam.split(',').map(n => decodeURIComponent(n.trim())).filter(Boolean);
-    } else if (familiaParam) {
-        names = [`Familia ${familiaParam.trim()}`];
-    }
-
-    if (names.length === 0) return;
-
-    // Badge con el total de invitados
-    badge.textContent = names.length;
-
-    // Subtítulo de acompañantes: solo tiene sentido cuando hay más de un
-    // nombre individual (no aplica al formato "Familia X")
-    const companions = invitadosParam ? names.length - 1 : 0;
-    if (companions > 0) {
-        subtitle.textContent = `(${companions} acompañante${companions > 1 ? 's' : ''})`;
-        subtitle.style.display = 'block';
-    } else {
-        subtitle.style.display = 'none';
-    }
-
-    // Limpiar contenido previo
-    greeting.innerHTML = '';
-
-    names.forEach((name, index) => {
-        const nameSpan = document.createElement('span');
-        const colorIndex = (index % 4) + 1;
-        nameSpan.className = `guest-name color-${colorIndex}`;
-        nameSpan.textContent = name;
-        greeting.appendChild(nameSpan);
-    });
-
-    section.style.display = 'block';
-}
 
 // Capas alternadas: a las secciones visibles (sin contar el footer) les
 // asigna arriba / abajo / arriba... La primera siempre va arriba para
@@ -245,7 +189,7 @@ function updateMusicIcon() {
 
 // Countdown
 function initializeCountdown() {
-    const targetDate = new Date('2026-12-31T10:00:00').getTime();
+    const targetDate = new Date(document.body.dataset.ivFecha) /* la fecha va en <body data-iv-fecha> */.getTime();
     
     function updateCountdown() {
         const now = new Date().getTime();
@@ -409,7 +353,13 @@ function showGifts() {
     if (window.openGiftModal) window.openGiftModal();
 }
 
-// Confirmación de asistencia (Google Form)
-function confirmAttendance() {
-    window.open('https://docs.google.com/forms/d/e/1FAIpQLScxojtt9jqEa84t0NWAciUShVSkWZlxG8qITy1HFrg_ssM1qA/viewform?usp=publish-editor', '_blank', 'noopener');
-}
+// Sección del invitado (enlace personal): número de lugares, letra más pequeña
+// en los nombres muy largos, y se reacomodan las capas porque hay una más.
+document.addEventListener('invitavale:listo', e => {
+    const pase = document.querySelector('.pase');
+    if (!pase || !e.detail) return;
+    pase.classList.toggle('nombre-largo', e.detail.nombre.length > 24);
+    document.getElementById('paseNum').textContent = e.detail.lugares;
+    document.getElementById('paseTag').textContent = e.detail.lugares === 1 ? 'lugar reservado para' : 'lugares reservados para';
+    initializeLayers();
+});
